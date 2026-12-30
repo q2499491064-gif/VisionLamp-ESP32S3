@@ -1,6 +1,8 @@
 #include "esp_camera.h"
 #include "esp_err.h"
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "control_policy.hpp"
 #include "demo_status_led.hpp"
 #include "face_http_result.hpp"
