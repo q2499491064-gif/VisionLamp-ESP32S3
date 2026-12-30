@@ -1,0 +1,79 @@
+menu "VisionLamp Controller Node"
+
+config AILAMP_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+    help
+        Wi-Fi network name (2.4 GHz STA) used by the A-board controller node.
+
+config AILAMP_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+    help
+        Wi-Fi password used by the A-board controller node.
+
+config AILAMP_EXTERNAL_CAMERA_HOST
+    string "Default B-board camera node IP"
+    default "172.20.10.13"
+    help
+        Default IP address pre-filled in the Web Dashboard for the B-board MJPEG
+        preview stream at http://<camera-node-ip>:81/stream.
+
+config AILAMP_POSE_DEMO_CAROUSEL
+    bool "Enable offline 15s pose demo carousel (overrides /set_pose vision input)"
+    default n
+    help
+        When disabled (default), the controller uses real pose states reported by
+        the B-board camera node via GET /set_pose?state=...&source=vision and serves
+        the full dual-node Web Dashboard. Enable only for single-board booth demos
+        that cycle NORMAL -> HEAD_DOWN -> DEVIATION every 15 seconds.
+
+config AILAMP_STAGE2B_HTTP_PREVIEW
+    bool "Enable HTTP server and Web Dashboard"
+    default y
+
+config AILAMP_STAGE2C_FACE_HTTP_RESULT
+    bool "Enable local face-detect JSON schema support"
+    default y
+
+config AILAMP_STAGE3_FACE_POSE
+    bool "Enable 5-point face landmark head pose estimation"
+    default y
+    depends on AILAMP_STAGE2C_FACE_HTTP_RESULT
+
+config AILAMP_STAGE4_POSE_FILTER
+    bool "Enable adaptive EMA pose filter and lost-face hold"
+    default y
+    depends on AILAMP_STAGE3_FACE_POSE
+
+config AILAMP_STREAM_TARGET_FPS
+    int "Local MJPEG stream target FPS (when local camera enabled)"
+    default 8
+    range 1 30
+
+config AILAMP_FACE_DETECT_INTERVAL_MS
+    int "Local face detect interval in ms"
+    default 200
+    range 50 2000
+
+config AILAMP_RESULT_HOLD_MS
+    int "Result hold time in ms"
+    default 800
+    range 0 5000
+
+config AILAMP_RESULT_LOST_MAX
+    int "Lost frames before clearing result"
+    default 5
+    range 0 100
+
+config AILAMP_LOG_PERIOD_MS
+    int "Periodic log interval in ms"
+    default 1000
+    range 200 10000
+
+config AILAMP_MIN_FACE_SCORE
+    int "Minimum face score percent"
+    default 55
+    range 1 100
+
+endmenu

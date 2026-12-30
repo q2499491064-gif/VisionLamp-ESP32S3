@@ -1,0 +1,56 @@
+menu "VisionLamp Camera Node"
+
+config AILAMP_CAMERA_NODE_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+    help
+        Wi-Fi network name used by the standalone camera node.
+
+config AILAMP_CAMERA_NODE_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+    help
+        Wi-Fi password used by the standalone camera node.
+
+config AILAMP_CAMERA_NODE_STREAM_TARGET_FPS
+    int "MJPEG stream target FPS"
+    default 10
+    range 1 30
+
+config AILAMP_CAMERA_NODE_CONTROLLER_IP
+    string "A-board controller IP"
+    default "172.20.10.12"
+    help
+        IP address of the A-board controller. The camera node sends pose states to
+        http://<controller-ip>/set_pose?state=...&source=vision.
+
+config AILAMP_CAMERA_NODE_AUTO_POSE_ENABLE
+    bool "Enable low-frequency automatic pose detection"
+    default y
+
+config AILAMP_CAMERA_NODE_POSE_INTERVAL_MS
+    int "Automatic pose detection interval ms"
+    default 1000
+    range 500 10000
+
+config AILAMP_CAMERA_NODE_POSE_CALIBRATION_MS
+    int "Normal pose baseline calibration ms"
+    default 3000
+    range 1000 10000
+
+config AILAMP_CAMERA_NODE_MIN_FACE_SCORE
+    int "Minimum face score percent"
+    default 55
+    range 1 99
+
+config AILAMP_CAMERA_NODE_X_DEVIATION_THRESHOLD
+    int "Face center X deviation threshold percent"
+    default 18
+    range 5 45
+
+config AILAMP_CAMERA_NODE_Y_DEVIATION_THRESHOLD
+    int "Face center Y deviation threshold percent"
+    default 16
+    range 5 45
+
+endmenu

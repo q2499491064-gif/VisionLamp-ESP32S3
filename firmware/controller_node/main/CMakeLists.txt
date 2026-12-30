@@ -1,0 +1,30 @@
+idf_component_register(
+    SRCS
+        "app_main.cpp"
+        "camera_capture_lock.cpp"
+        "control_logic.cpp"
+        "control_policy.cpp"
+        "demo_status_led.cpp"
+        "face_http_result.cpp"
+        "face_pose.cpp"
+        "fusion_state.cpp"
+        "http_stream_server.cpp"
+        "led_mixer.cpp"
+        "led_output.cpp"
+        "pose_filter.cpp"
+        "range_sensor.cpp"
+        "vl53l1x_driver.cpp"
+        "wifi_app.cpp"
+    INCLUDE_DIRS "."
+    REQUIRES
+        esp32-camera
+        human_face_detect
+        esp-dl
+        driver
+        esp_timer
+        esp_http_server
+        esp_wifi
+        esp_netif
+        esp_event
+        nvs_flash
+)
